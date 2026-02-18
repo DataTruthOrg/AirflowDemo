@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: gold_metrics_by_field
+    description: Aggregated growth and financial metrics by field and vegetable type
+    columns:
+      - name: field_id
+        tests:
+          - not_null
+      - name: vegetable_type_id
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null
+      - name: operational_expenses
+        tests:
+          - not_null
+      - name: net_economic_yield
+        tests:
+          - not_null
+
+  - name: gold_metrics_by_section
+    description: Aggregated growth and financial metrics by section and vegetable type
+    columns:
+      - name: section_id
+        tests:
+          - not_null
+      - name: vegetable_type_id
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null
+      - name: operational_expenses
+        tests:
+          - not_null
+      - name: net_economic_yield
+        tests:
+          - not_null
+
+  - name: gold_metrics_by_vegetable_type
+    description: Aggregated growth and financial metrics by vegetable type
+    columns:
+      - name: vegetable_type_id
+        tests:
+          - not_null
+          - unique
+      - name: vegetable_common_name
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null
+      - name: operational_expenses
+        tests:
+          - not_null
+      - name: net_economic_yield
+        tests:
+          - not_null
+      - name: profit_margin_pct
+        tests:
+          - not_null

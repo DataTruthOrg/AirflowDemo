@@ -1,0 +1,11 @@
+vegetable_type_id,common_name,cost_per_kg
+1,Tomato,0.85
+2,Lettuce,0.65
+3,Carrot,0.55
+4,Cucumber,0.70
+5,Bell Pepper,1.10
+6,Zucchini,0.75
+7,Eggplant,0.90
+8,Broccoli,1.00
+9,Cauliflower,0.95
+10,Spinach,1.30

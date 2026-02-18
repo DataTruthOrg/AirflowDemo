@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: bronze_fields
+    description: Raw fields data from source system
+    columns:
+      - name: id
+        description: Primary key for fields
+        tests:
+          - unique
+          - not_null
+      - name: name
+        tests:
+          - not_null
+      - name: total_area_sqm
+        tests:
+          - not_null
+
+  - name: bronze_sections
+    description: Raw sections data from source system
+    columns:
+      - name: id
+        description: Primary key for sections
+        tests:
+          - unique
+          - not_null
+      - name: field_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_fields')
+              field: id
+      - name: code_name
+        tests:
+          - not_null
+
+  - name: bronze_vegetable_types
+    description: Raw vegetable types catalog
+    columns:
+      - name: id
+        description: Primary key for vegetable types
+        tests:
+          - unique
+          - not_null
+      - name: common_name
+        tests:
+          - not_null
+
+  - name: bronze_crops
+    description: Raw crops data
+    columns:
+      - name: id
+        description: Primary key for crops
+        tests:
+          - unique
+          - not_null
+      - name: section_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_sections')
+              field: id
+      - name: vegetable_type_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_vegetable_types')
+              field: id
+      - name: planting_date
+        tests:
+          - not_null
+
+  - name: bronze_growth_records
+    description: Raw growth measurement records
+    columns:
+      - name: id
+        description: Primary key for growth records
+        tests:
+          - unique
+          - not_null
+      - name: crop_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_crops')
+              field: id
+      - name: record_date
+        tests:
+          - not_null
+
+  - name: bronze_harvests
+    description: Raw harvest data
+    columns:
+      - name: id
+        description: Primary key for harvests
+        tests:
+          - unique
+          - not_null
+      - name: crop_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('bronze_crops')
+              field: id
+      - name: harvest_date
+        tests:
+          - not_null
+      - name: quantity_kg
+        tests:
+          - not_null

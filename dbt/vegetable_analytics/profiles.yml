@@ -1,0 +1,23 @@
+vegetable_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DWH_POSTGRES_HOST', 'postgres-dwh') }}"
+      port: "{{ env_var('DWH_POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('DWH_POSTGRES_USER', 'dwh_user') }}"
+      password: "{{ env_var('DWH_POSTGRES_PASSWORD', 'dwh_pass') }}"
+      dbname: "{{ env_var('DWH_POSTGRES_DB', 'analytics_dwh') }}"
+      schema: "{{ env_var('DWH_POSTGRES_SCHEMA', 'public') }}"
+      threads: 4
+      keepalives_idle: 0
+    prod:
+      type: postgres
+      host: "{{ env_var('DWH_POSTGRES_HOST') }}"
+      port: "{{ env_var('DWH_POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('DWH_POSTGRES_USER') }}"
+      password: "{{ env_var('DWH_POSTGRES_PASSWORD') }}"
+      dbname: "{{ env_var('DWH_POSTGRES_DB') }}"
+      schema: "{{ env_var('DWH_POSTGRES_SCHEMA', 'public') }}"
+      threads: 8
+      keepalives_idle: 0

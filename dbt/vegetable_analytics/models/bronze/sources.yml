@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ env_var('DWH_POSTGRES_DB', 'analytics_dwh') }}"
+    schema: public
+    tables:
+      - name: fields
+        description: Agricultural fields containing multiple sections
+      - name: sections
+        description: Subdivisions of fields with specific soil characteristics
+      - name: vegetable_types
+        description: Catalog of vegetable varieties
+      - name: crops
+        description: Active and historical plantings
+      - name: growth_records
+        description: Daily measurements of crop development
+      - name: harvests
+        description: Harvest events with quantities and quality metrics
